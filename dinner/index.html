@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Denver Dinner Onboarding</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400&display=swap">
 <style>
 /* Dinner onboarding in Benable's own system: white, Inter 400/500/600, text #1c1c1c / #717171, hairlines #e3e3e3, weak fill #f1f1f1,
    accent #7a5cfa, radius 8 / 12 / 16. Rows and whitespace instead of boxes. Serif italic only for a person's own words. Light only.
    The share step follows the iOS "Share Stories Screen": black, close, small Share pill, story preview with a white card, background choices. */
-:root{color-scheme:light;--bg:#fff;--ink:#1c1c1c;--dim:#717171;--mute:#a3a3a3;--line:#e3e3e3;--weak:#f1f1f1;--acc:#7a5cfa;--ok:#1f8a5b;
-  --ui:Inter,-apple-system,"Segoe UI",Arial,sans-serif;--words:Fraunces,Georgia,serif;--ease:cubic-bezier(.3,.8,.2,1)}
+:root{color-scheme:light;--bg:#f6f4f0;--ink:#15130f;--ink2:#3b3833;--dim:#7a756d;--mute:#a9a39a;--line:#e9e5de;--weak:#ebe8e2;--acc:#5433eb;--ok:#1e9e5a;
+  --ui:"Instrument Sans",Inter,-apple-system,"Segoe UI",Arial,sans-serif;--words:Fraunces,Georgia,serif;--ease:cubic-bezier(.3,.8,.2,1)}
 *{box-sizing:border-box}
 html{background:#f1f1f1}
 body{margin:0;background:#f1f1f1;color:var(--ink);font:400 16px/22px var(--ui);-webkit-font-smoothing:antialiased}
@@ -201,6 +201,70 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .phone{border-radius:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+
+/* ---- the Concierge creator look: warm paper, bold headings, white rounded cards with a soft shadow, one pill button ---- */
+html,body{background:#ebe8e2}
+.phone,.screen{background:var(--bg)}
+.screen h1{font:700 32px/35px var(--ui);letter-spacing:-.02em;margin:0 0 12px}
+.p{font:400 16px/23px var(--ui);color:var(--ink2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;font:700 16px/1 var(--ui)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{background:var(--line);color:var(--mute)}
+.btn.txt{font:700 14px/1 var(--ui);color:var(--ink);height:40px}
+.k{font:700 13px/19px var(--ui);color:var(--dim)}
+.card{background:#fff;border-radius:20px;box-shadow:0 1px 2px #15130f0a,0 10px 28px -14px #15130f29;padding:4px 16px}
+.s-pick .srch{background:#fff;box-shadow:0 1px 2px #15130f0a}
+.th{border-radius:10px}
+.sheet{border-radius:24px 24px 0 0}
+.sheet2{border-radius:24px 24px 0 0;top:calc(54% - 24px)}
+.sheet h3{font:700 22px/28px var(--ui);letter-spacing:-.01em}
+.sheet2 h2{font:700 22px/28px var(--ui);letter-spacing:-.01em}
+.o b,.ln b,.pr b,.cr b{font-weight:600}
+.s-share .go{background:#7a5cfa}
+/* connect */
+.s-conn .b{padding-top:8px}
+.mapcard{position:relative;height:148px;border-radius:20px;overflow:hidden;margin:4px 0 12px;box-shadow:0 1px 2px #15130f0a,0 10px 28px -14px #15130f29}
+.mapcard .map{height:100%}
+.mapcard .mtop{top:12px}
+.cr{padding:12px 0;border-bottom:1px solid #f1eee8}
+.card .cr:last-child{border-bottom:0}
+.cr b{font-size:15.5px;line-height:21px}.cr small{font:400 13.5px/19px var(--ui);color:var(--dim)}
+.cr .go{font:700 14px/20px var(--ui)}
+.cr .yes{background:#e4f5ec;color:var(--ok);font:700 12px/22px var(--ui)}
+.lg.gm{background:#f6f4f0}
+.priv{display:flex;gap:7px;align-items:center;font:400 13.5px/19px var(--ui);color:var(--dim);margin:14px 2px 0}
+.priv svg{flex:none;width:14px;height:14px}
+/* sentences: the curated look. Serif sentences, the place in italic on a dashed line, the soft green map */
+.map{background:#e7ede3}
+.hood{color:#14302a66;font-weight:600;letter-spacing:.14em}
+.s-write>.map{height:232px}
+.s-write .b{padding-top:18px}
+.sn{font:400 22px/1.4 var(--words);color:var(--ink);padding-left:30px;margin:0 0 14px}
+.sn .n{font:700 11px/31px var(--ui);letter-spacing:.06em;color:var(--mute)}
+.blank{font:italic 400 22px/1.4 var(--words);color:var(--acc);border-bottom:1.5px dashed var(--ink);padding:0 3px}
+.blank.empty{width:112px;height:26px;vertical-align:-5px;border-radius:0;background:#15130f0d;border-bottom:1.5px dashed var(--ink)}
+.blank.next{background:#5433eb1f;border-bottom-color:var(--acc)}
+@keyframes pulse{50%{background:#5433eb38}}
+.ln em{font:italic 400 15px/20px var(--words)}
+
+/* bigger place tiles in the sheet, and little faces wherever people are named */
+.o{padding:9px 0;gap:14px}
+.o .th{width:64px;height:64px;border-radius:14px}
+.o.add .th{font-size:28px}
+.o b{font-size:17px;line-height:23px}
+.faces{display:inline-flex;flex:none}
+.faces .av{box-shadow:0 0 0 1.5px #fff}
+.faces .av+.av{margin-left:-6px}
+.o small.who{display:flex;align-items:center;gap:7px;margin-top:3px}
+.o small.who span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln small{gap:7px}
+
+/* the route between pins: round dots, like the first sentences-and-map prototype */
+.route polyline{stroke-width:4;stroke-dasharray:.1 8.5;stroke-linecap:round}
+
+.screen.s-share{background:#000}
+.mapcard{height:118px}
+.s-conn .screen h1,.s-conn h1{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -253,6 +317,8 @@ function names(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+
 var ALSO = {};
 PP.forEach(function(p,i){p.r.forEach(function(r){(ALSO[r[0]]=ALSO[r[0]]||[]).push(i);});});
 var POP = Object.keys(ALSO).map(Number).filter(function(k){return ALSO[k].length>1;}).sort(function(a,b){return ALSO[b].length-ALSO[a].length||(PL[b].ph>-1)-(PL[a].ph>-1);});
+function facesIx(ix){return '<span class="faces">'+ix.slice(0,3).map(function(i){return av(PP[i],20);}).join('')+'</span>';}
+function faces(pid){return facesIx((ALSO[pid]||[]).filter(function(i){return i!==S.who;}));}
 function others(pid){return (ALSO[pid]||[]).filter(function(i){return i!==S.who;}).map(function(i){return first(PP[i].n);});}
 
 var S, timers=[], VIEWS={};
@@ -302,12 +368,12 @@ var SKETCH=(function(){
   function d(a){return a.map(function(q,i){var c=wxy(q[1],q[0]);return (i?'L':'M')+c[0].toFixed(0)+' '+c[1].toFixed(0);}).join(' ');}
   function el(q,fill){var c=wxy(q[1],q[0]),e=wxy(q[1]+q[2],q[0]+q[3]);return '<ellipse cx="'+c[0].toFixed(0)+'" cy="'+c[1].toFixed(0)+'" rx="'+Math.abs(e[0]-c[0]).toFixed(0)+'" ry="'+Math.abs(e[1]-c[1]).toFixed(0)+'" fill="'+fill+'"/>';}
   var roads=GEO.ew.map(function(la){return d([[la,M.w],[la,M.e]]);}).concat(GEO.ns.map(function(lo){return d([[M.s,lo],[M.n,lo]]);}),GEO.diag.map(d)).join(' ');
-  return '<svg viewBox="0 0 '+M.pw+' '+M.ph+'" preserveAspectRatio="none" aria-hidden="true"><rect width="'+M.pw+'" height="'+M.ph+'" fill="#f3f2ef"/>'+
-    GEO.parks.map(function(q){return el(q,'#dcebd3');}).join('')+
-    '<path d="'+roads+'" stroke="#ffffff" stroke-width="2.4" vector-effect="non-scaling-stroke" fill="none"/>'+
-    GEO.lakes.map(function(q){return el(q,'#cfe3ee');}).join('')+
-    '<path d="'+d(GEO.creek)+'" stroke="#cfe3ee" stroke-width="5" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<path d="'+d(GEO.river)+'" stroke="#cfe3ee" stroke-width="9" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 '+M.pw+' '+M.ph+'" preserveAspectRatio="none" aria-hidden="true"><rect width="'+M.pw+'" height="'+M.ph+'" fill="#e7ede3"/>'+
+    GEO.parks.map(function(q){return el(q,'#cfe2c4');}).join('')+
+    '<path d="'+roads+'" stroke="#f6f8f3" stroke-width="2.4" vector-effect="non-scaling-stroke" fill="none"/>'+
+    GEO.lakes.map(function(q){return el(q,'#b9d6de');}).join('')+
+    '<path d="'+d(GEO.creek)+'" stroke="#b9d6de" stroke-width="5" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="'+d(GEO.river)+'" stroke="#b9d6de" stroke-width="9" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 })();
 var HOODS=GEO.hoods.map(function(h){var c=wxy(h[2],h[1]);return '<span class="hood" data-x="'+c[0].toFixed(1)+'" data-y="'+c[1].toFixed(1)+'" data-t="'+h[3]+'">'+h[0]+'</span>';}).join('');
 /* the same sketch on a canvas, for the share picture */
@@ -315,13 +381,13 @@ function sketch(c,v,ox,oy,w,h,land){
   function P(q){var a=wxy(q[1],q[0]);return [ox+a[0]*v.s+v.x,oy+a[1]*v.s+v.y];}
   function line(a,col,lw){c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.lineJoin='round';c.beginPath();a.forEach(function(q,i){var p=P(q);c[i?'lineTo':'moveTo'](p[0],p[1]);});c.stroke();}
   function el(q,col){var p=P(q),e=P([q[0]+q[3],q[1]+q[2]]);c.fillStyle=col;c.beginPath();c.ellipse(p[0],p[1],Math.abs(e[0]-p[0]),Math.abs(e[1]-p[1]),0,0,7);c.fill();}
-  c.fillStyle=land||'#f3f2ef';c.fillRect(ox,oy,w,h);
-  GEO.parks.forEach(function(q){el(q,'#dcebd3');});
-  GEO.ew.forEach(function(la){line([[la,M.w],[la,M.e]],'#ffffff',4);});GEO.ns.forEach(function(lo){line([[M.s,lo],[M.n,lo]],'#ffffff',4);});GEO.diag.forEach(function(a){line(a,'#ffffff',4);});
-  GEO.lakes.forEach(function(q){el(q,'#cfe3ee');});
-  line(GEO.creek,'#cfe3ee',9);line(GEO.river,'#cfe3ee',16);
+  c.fillStyle=land||'#e7ede3';c.fillRect(ox,oy,w,h);
+  GEO.parks.forEach(function(q){el(q,'#cfe2c4');});
+  GEO.ew.forEach(function(la){line([[la,M.w],[la,M.e]],'#f6f8f3',4);});GEO.ns.forEach(function(lo){line([[M.s,lo],[M.n,lo]],'#f6f8f3',4);});GEO.diag.forEach(function(a){line(a,'#f6f8f3',4);});
+  GEO.lakes.forEach(function(q){el(q,'#b9d6de');});
+  line(GEO.creek,'#b9d6de',9);line(GEO.river,'#b9d6de',16);
   var span=w/v.s/(M.pw/(M.e-M.w));
-  c.fillStyle='rgba(0,0,0,.3)';c.font='500 17px Inter, Arial, sans-serif';c.textBaseline='middle';c.textAlign='left';
+  c.fillStyle='rgba(20,48,42,.42)';c.font='500 17px Inter, Arial, sans-serif';c.textBaseline='middle';c.textAlign='left';
   GEO.hoods.forEach(function(hd){if(span>(hd[3]===1?.22:.1))return;var p=P([hd[1],hd[2]]),t=hd[0].toUpperCase(),tw=0,i;for(i=0;i<t.length;i++)tw+=c.measureText(t[i]).width+4;spaced(c,t,p[0]-tw/2,p[1],4);});
 }
 function view(pids,cw,ch,pad,padB){
@@ -329,7 +395,7 @@ function view(pids,cw,ch,pad,padB){
   if(!pts.length){var c=wxy(-104.987,39.748);cx=c[0];cy=c[1];s=cw/(deg*.15);}
   else{
     var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
-    s=Math.min((cw-2*pad)/Math.max(x1-x0,1),(ch-pad-padB)/Math.max(y1-y0,1),cw/(deg*.05));
+    s=Math.min((cw-2*pad)/Math.max(x1-x0,1),(ch-pad-padB)/Math.max(y1-y0,1),cw/(deg*.11));
     cx=(x0+x1)/2;cy=(y0+y1)/2+(padB-pad)/2/s;
   }
   s=Math.max(s,cw/M.pw,ch/M.ph);
@@ -393,22 +459,27 @@ var ICON = {
 };
 function connRow(k,title){
   var p=me(),st=S.conn[k],h=k==='ig'?p.ig:k==='tt'?p.tt:'',read=k==='ig'?p.nig:p.ntt,n=cnt(k==='ig'?'i':'t'),sub,right;
-  if(k==='gm'){sub=st===2?'<small class="ok">Connected. Your saved places will show up here.</small>':st===1?'<small>Connecting…<span class="bar"></span></small>':'<small>Bring in the places you starred and saved</small>';}
+  if(k==='gm'){sub=st===2?'<small class="ok">Connected. Your saved places will show up here.</small>':st===1?'<small>Connecting…<span class="bar"></span></small>':'<small>Your starred and saved places</small>';}
   else if(st===1)sub='<small>Reading your public posts…<span class="bar"></span></small>';
   else if(st===2)sub=!read?'<small>We couldn’t read @'+esc(h)+' right now. We’ll try again later.</small>':n?'<small class="ok">'+plural(n,'Denver place')+' found in '+read+' posts</small>':'<small>Read '+read+' posts. No Denver places named yet.</small>';
-  else sub='<small>'+(h?'@'+esc(h)+' · ':'')+'Finds the places you posted about</small>';
+  else sub='<small>'+(h?'@'+esc(h):'Finds the places you posted about')+'</small>';
   right=st===2?'<span class="yes">✓</span>':st===1?'':'<span class="go">Connect</span>';
   return '<button type="button" class="cr" data-a="conn" data-k="'+k+'"'+(st?' disabled':'')+'><span class="lg '+k+'">'+ICON[k]+'</span><span class="g"><b>'+title+'</b>'+sub+'</span>'+right+'</button>';
 }
 function allSet(recs){var s={};recs.forEach(function(r){s[r[0]]=1;});return s;}
+var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 SC.conn = function(){
-  var p=me(),b=avail(),nb=cnt('b');
-  return map('conn',b.length?dots(b):[],{newSet:S.newSet||(S.seenConn?null:allSet(b)),stag:true,pad:30,top:'<div class="mtop"><span class="chip">'+(b.length?plural(b.length,'place')+' on your map':'Your map is empty')+'</span></div>'})+
-    '<div class="b"><p class="k">Bring your places with you</p>'+
+  var p=me(),b=avail(),nb=cnt('b'),busy=S.conn.ig===1||S.conn.tt===1||S.conn.gm===1,any=S.conn.ig||S.conn.tt||S.conn.gm;
+  var nx=!S.conn.ig?'ig':!S.conn.tt?'tt':null,nm2={ig:'Instagram',tt:'TikTok'};
+  return '<div class="mast"><img alt="Benable" src="'+LOGO+'"><button type="button" data-a="home">Not '+esc(first(p.n))+'?</button></div>'+
+    '<div class="b"><h1>Bring your places with you</h1><p class="p">Connect an account and we’ll find the Denver places you already posted about.</p>'+
+    '<div class="mapcard">'+map('conn',b.length?dots(b):[],{newSet:S.newSet||(S.seenConn?null:allSet(b)),stag:true,pad:26,top:'<div class="mtop"><span class="chip">'+(b.length?plural(b.length,'place')+' on your map':'Your map is empty')+'</span></div>'})+'</div>'+
+    '<div class="card">'+
     (nb?'<div class="cr"><span class="lg be">b</span><span class="g"><b>Your Benable lists</b><small class="ok">'+plural(nb,'place')+' in '+plural(p.lists.length,'list')+'</small></span><span class="yes" style="animation:none">✓</span></div>':'')+
-    connRow('ig','Instagram')+connRow('tt','TikTok')+connRow('gm','Google Maps')+
-    '<p class="p" style="font-size:14px;line-height:20px;margin-top:12px">We only read public posts. No password, and we never post for you.</p></div>'+
-    '<div class="f"><button type="button" class="btn" data-a="next"'+(S.conn.ig===1||S.conn.tt===1||S.conn.gm===1?' disabled':'')+'>'+(S.conn.ig||S.conn.tt||S.conn.gm?'Continue':'Skip for now')+'</button></div>';
+    connRow('ig','Instagram')+connRow('tt','TikTok')+connRow('gm','Google Maps')+'</div>'+
+    '<p class="priv">'+LOCK+'<span>Public posts only. No password, and we never post for you.</span></p></div>'+
+    '<div class="f">'+(busy?'<button type="button" class="btn" disabled>Reading your posts…</button>':nx?'<button type="button" class="btn" data-a="conn" data-k="'+nx+'">'+ICON[nx]+'Connect '+nm2[nx]+'</button>':'<button type="button" class="btn" data-a="next">Continue</button>')+
+    (nx&&!busy?'<button type="button" class="btn txt" data-a="next">'+(any||nb?'Continue without it':'or skip for now')+'</button>':'')+'</div>';
 };
 function connSheet(k){
   var p=me();
@@ -435,7 +506,7 @@ function optRows(i,q,more){
   var all=o.mine.filter(function(r){return hit(r[0]);}),mine=more||ql?all:all.slice(0,5),pop=o.pop.filter(hit).slice(0,ql?8:more||!all.length?6:3);
   if(mine.length)h+='<p class="sec">'+(ql?'Your places':more?'All your places':'Your top picks for this one')+'</p>'+mine.map(function(r){return '<button type="button" class="o" data-a="choose" data-k="'+r[0]+'">'+th(r[0])+'<span class="g"><b>'+esc(PL[r[0]].n)+'</b><small>'+esc(subOf(r))+'</small></span></button>';}).join('');
   if(!more&&!ql&&all.length>5)h+='<button type="button" class="more" data-a="more">See all '+all.length+' of your places</button>';
-  if(pop.length)h+='<p class="sec">Loved at the table tonight</p>'+pop.map(function(p){var w=others(p);return '<button type="button" class="o" data-a="choose" data-k="'+p+'">'+th(p)+'<span class="g"><b>'+esc(PL[p].n)+'</b><small>'+esc(names(w.slice(0,3)))+(w.length>3?' and '+(w.length-3)+' more':'')+' recommend'+(w.length===1?'s':'')+' it</small></span></button>';}).join('');
+  if(pop.length)h+='<p class="sec">Loved at the table tonight</p>'+pop.map(function(p){var w=others(p);return '<button type="button" class="o" data-a="choose" data-k="'+p+'">'+th(p)+'<span class="g"><b>'+esc(PL[p].n)+'</b><small class="who">'+faces(p)+'<span>'+esc(names(w.slice(0,3)))+(w.length>3?' and '+(w.length-3)+' more':'')+' recommend'+(w.length===1?'s':'')+' it</span></small></span></button>';}).join('');
   if(!h)h='<p class="sec">No match in your places. Tap Add to use what you typed.</p>';
   return h;
 }
@@ -449,7 +520,7 @@ SC.map = function(){
   return map('result',pins,{sel:true,all:true,stag:true,pad:56,route:pins.map(function(x){return x.p;}),top:'<div class="mtop"><span class="chip">'+esc(first(p.n))+'’s Denver</span></div>'})+
     '<div class="sheet2"><div class="sb"><h2>'+esc(first(p.n))+'’s Denver, in five</h2>'+
     S.five.map(function(e,i){var ix=e.p!=null?(ALSO[e.p]||[]).filter(function(x){return x!==S.who;}):[];
-      return '<button type="button" class="ln'+(e.p!=null&&S.sel===e.p?' sel':'')+'" data-a="sel" data-k="'+(e.p!=null?e.p:'')+'"><span class="rk">'+(i+1)+'</span>'+(e.p!=null?th(e.p):'<span class="th">'+esc(e.t[0])+'</span>')+'<span class="g"><b>'+esc(nm(e))+'</b><em>'+SENT[i][0].trim()+'…</em>'+(ix.length?'<small>'+av(PP[ix[0]],16)+'Also a go-to for '+esc(first(PP[ix[0]].n))+(ix.length>1?' and '+(ix.length-1)+' more':'')+'</small>':'')+'</span></button>';}).join('')+
+      return '<button type="button" class="ln'+(e.p!=null&&S.sel===e.p?' sel':'')+'" data-a="sel" data-k="'+(e.p!=null?e.p:'')+'"><span class="rk">'+(i+1)+'</span>'+(e.p!=null?th(e.p):'<span class="th">'+esc(e.t[0])+'</span>')+'<span class="g"><b>'+esc(nm(e))+'</b><em>'+SENT[i][0].trim()+'…</em>'+(ix.length?'<small>'+facesIx(ix)+'Also a go-to for '+esc(first(PP[ix[0]].n))+(ix.length>1?' and '+(ix.length-1)+' more':'')+'</small>':'')+'</span></button>';}).join('')+
     '</div><div class="f"><button type="button" class="btn" data-a="next">Share my map</button><button type="button" class="btn txt" data-a="back">Change a sentence</button></div></div>';
 };
 var GRAD='linear-gradient(135deg,#6fa8ff 0%,#9b8cfb 38%,#ee9fd0 70%,#ffc08a 100%)';
@@ -466,7 +537,7 @@ function shareRow(){
     '<button type="button" class="more" data-a="tray" aria-label="Add stickers">'+IC.stk+'</button></div>';
 }
 SC.share = function(){
-  if(S.bg==null){var ph=bgPhotos();S.bg=ph.length?ph[0]:'grad';}
+  if(S.bg==null)S.bg='grad';
   return '<div class="top"><button type="button" class="x" data-a="back" aria-label="Close">'+IC.x+'</button><button type="button" class="go" data-a="share">Share</button></div>'+
     '<div class="b"><div class="cardwrap"><canvas id="cv" width="1080" height="1920" aria-label="Your Denver map, ready to share"></canvas></div><div id="srow">'+shareRow()+'</div></div>'+
     '<div class="f"><button type="button" class="done" data-a="home">Done, next person</button></div>';
@@ -517,7 +588,7 @@ function draw(){
   c.save();rr(c,x,y,MW,MHh,28);c.clip();
   sketch(c,v,x,y,MW,MHh);
   var xy=pins.map(function(q){var w=wxy(PL[q[0]].x,PL[q[0]].y);return [x+w[0]*v.s+v.x,y+w[1]*v.s+v.y];});
-  if(xy.length>1){c.save();c.strokeStyle=ACC;c.lineWidth=5;c.lineCap='round';c.setLineDash([2,14]);c.beginPath();xy.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1]);});c.stroke();c.restore();}
+  if(xy.length>1){c.save();c.strokeStyle=ACC;c.lineWidth=9;c.lineCap='round';c.setLineDash([.1,18]);c.beginPath();xy.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1]);});c.stroke();c.restore();}
   pins.forEach(function(q,i){var X=xy[i][0],Y=xy[i][1],ph=pic(q[0]),im=ph>-1?img('p'+ph,PH[ph],draw):null;
     c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=16;c.shadowOffsetY=6;c.beginPath();c.arc(X,Y,48,0,7);c.fillStyle=ACC;c.fill();c.restore();
     c.beginPath();c.arc(X,Y,44,0,7);c.fillStyle='#fff';c.fill();
