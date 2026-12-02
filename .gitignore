@@ -41,3 +41,5 @@
 !picks/index.html
 !picks/play/
 !picks/play/*.txt
+!dinner/
+!dinner/index.html
