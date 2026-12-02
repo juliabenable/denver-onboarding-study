@@ -43,3 +43,5 @@
 !picks/play/*.txt
 !dinner/
 !dinner/index.html
+!dinner/ph/
+!dinner/ph/*.jpg
