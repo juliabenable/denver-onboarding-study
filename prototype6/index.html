@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .steps button{width:100%;display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;font-weight:500;color:var(--dim)}
 .steps button::before{content:"";flex:none;width:8px;height:8px;border-radius:4px;background:#1c1c1c2e}
-.steps button.done::before,.steps button.on::before{background:var(--acc)}
+.steps button.done::before,.steps button.on::before{background:var(--ink)}
 .steps button.on{background:var(--paper);color:var(--ink);font-weight:600}
 .notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .notes li{font-size:13.5px;line-height:1.45;color:var(--dim);padding-left:14px;border-left:2px solid var(--line)}
@@ -50,14 +50,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 @keyframes shup{from{transform:translateY(100%)}}
 @keyframes fade{from{opacity:0}}
 .ph{display:block;background-color:#e9e6f5;background-size:cover;background-position:center}
+.ph.own,.pin.own{display:grid;place-items:center;background:var(--ink);color:#fff;font:700 16px/1 var(--ui)}
 .av{display:inline-block;flex:none;width:var(--z,32px);height:var(--z,32px);border-radius:50%;background-color:#e9e6f5;background-size:cover;background-position:center;box-shadow:0 0 0 2px var(--paper)}
 .b{flex:1;min-height:0;overflow-y:auto;padding:8px 20px 12px;scrollbar-width:none}.b::-webkit-scrollbar{display:none}
 .k{font:600 12px/16px var(--ui);color:var(--dim);margin:0 0 10px}
 .screen h1{font:600 32px/37px var(--ui);letter-spacing:-.03em;margin:0 0 10px}
-.screen h1 em{font-style:normal;color:var(--acc)}
+.screen h1 em{font-style:normal;color:var(--dim)}
 .p{font:400 16px/22px var(--ui);color:var(--dim);margin:0 0 16px}
 .f{flex:none;padding:12px 20px 28px}
-.btn{display:block;width:100%;padding:15px 16px;border-radius:999px;background:var(--acc);color:#fff;font:600 16px/20px var(--ui);text-align:center;transition:transform .12s}
+.btn{display:block;width:100%;padding:15px 16px;border-radius:999px;background:var(--ink);color:#fff;font:600 16px/20px var(--ui);text-align:center;transition:transform .12s}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{background:var(--weak);color:#1c1c1c59;cursor:default}
 .btn.alt{background:var(--weak);color:var(--ink);margin-top:8px}
@@ -71,8 +72,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .world{position:absolute;left:50%;top:50%;transform-origin:0 0;background-size:100% 100%}
 .world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pw{position:absolute;width:0;height:0;scale:calc(1/var(--s))}
-.pin{position:absolute;display:block;width:var(--pz,40px);height:var(--pz,40px);left:calc(var(--pz,40px)/-2);top:calc(var(--pz,40px)/-2);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--acc),0 6px 14px #1c1c1c4d;background-color:#e9e6f5;background-size:cover;background-position:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.pin em{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:700 11px/20px var(--ui);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
+.pin{position:absolute;display:block;width:var(--pz,40px);height:var(--pz,40px);left:calc(var(--pz,40px)/-2);top:calc(var(--pz,40px)/-2);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #1c1c1c,0 6px 14px #1c1c1c4d;background-color:#e9e6f5;background-size:cover;background-position:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pin em{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font:700 11px/20px var(--ui);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
 .pin.new,.anim .pin{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*240ms)}
 .pin.new{animation-delay:0ms}
 @keyframes drop{from{transform:translateY(-46px) scale(.3);opacity:0}}
@@ -87,13 +88,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .s-invite>.map{flex:none;height:44%}
 .s-invite .b{padding-top:6px}
 .s-invite ol{list-style:none;margin:0 0 4px;padding:0}
-.s-invite li{font:500 16px/22px var(--ui);padding:9px 0;border-top:1px solid var(--line);animation:rise .5s both;animation-delay:calc(var(--i)*140ms + 300ms)}
-.s-invite li b{font-weight:600;color:var(--acc)}
+.s-invite li{color:var(--dim);font:500 16px/22px var(--ui);padding:9px 0;border-top:1px solid var(--line);animation:rise .5s both;animation-delay:calc(var(--i)*140ms + 300ms)}
+.s-invite li b{font-weight:600;color:var(--ink)}
 .by{display:flex;align-items:center;gap:8px;padding:0 0 10px;font:500 12px/16px var(--ui);color:var(--dim)}
 
 /* write */
 .s-write>.map{flex:none;height:214px}
-.prog{display:flex;gap:4px;margin:0 0 16px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--weak);transition:background .3s}.prog i.on{background:var(--acc)}
+.prog{display:flex;gap:4px;margin:0 0 16px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--weak);transition:background .3s}.prog i.on{background:var(--ink)}
 .sn{font:600 21px/29px var(--ui);letter-spacing:-.02em;margin:0 0 13px;animation:rise .5s both;animation-delay:calc(var(--i)*70ms)}
 .still .sn{animation:none}
 .blank{display:inline;font:600 21px/29px var(--ui);color:var(--acc);border-bottom:2px solid #7a5cfa59;padding:0 1px}
@@ -109,14 +110,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .still .sheet2{animation:none}
 .sheet2 .sb{flex:1;min-height:0;overflow-y:auto;padding:12px 20px 6px;scrollbar-width:none}.sheet2 .sb::-webkit-scrollbar{display:none}
 .sheet2 h2{font:600 22px/28px var(--ui);letter-spacing:-.02em;margin:0 0 8px}
-.ln{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:12px;font:500 15px/21px var(--ui)}
-.ln i.n{flex:none;width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:700 11px/20px var(--ui);font-style:normal;text-align:center;margin-top:1px}
-.ln b{font-weight:600;color:var(--acc)}
-.ln.sel{background:var(--accw)}
+.ln{display:flex;gap:10px;align-items:flex-start;color:var(--dim);padding:8px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:12px;font:500 15px/21px var(--ui)}
+.ln i.n{flex:none;width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font:700 11px/20px var(--ui);font-style:normal;text-align:center;margin-top:1px}
+.ln b{font-weight:600;color:var(--ink)}
+.ln.sel{background:var(--weak)}
 .sheet2 .f{padding:10px 20px 24px;display:flex;gap:8px}.sheet2 .f .btn{margin:0;padding:15px 8px;font-size:15px}
 .mr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);animation:rise .4s both}
 .mr .g{flex:1;min-width:0}.mr b{display:block;font-weight:600}.mr small{font-size:12px;color:var(--dim)}
-.fol{flex:none;padding:8px 14px;border-radius:999px;background:var(--acc);color:#fff;font:600 13px/16px var(--ui)}.fol.on{background:var(--weak);color:var(--ink)}
+.fol{flex:none;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font:600 13px/16px var(--ui)}.fol.on{background:var(--weak);color:var(--ink)}
 
 /* profile */
 .top{flex:none;display:flex;align-items:center;justify-content:space-between;height:48px;margin-top:10px;padding:0 20px;font:600 16px/1 var(--ui)}
@@ -131,7 +132,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .row{display:flex;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid var(--line)}
 .row .ph{flex:none;width:44px;height:44px;border-radius:12px}
 .row .g{flex:1;min-width:0}.row b{display:block;font:600 14px/20px var(--ui)}.row small{display:block;font:400 12px/16px var(--ui);color:var(--dim)}
-.row i.n{flex:none;width:20px;height:20px;border-radius:10px;background:var(--accw);color:var(--accd);font:700 11px/20px var(--ui);font-style:normal;text-align:center}
+.row i.n{flex:none;width:20px;height:20px;border-radius:10px;background:var(--weak);color:var(--ink);font:700 11px/20px var(--ui);font-style:normal;text-align:center}
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
 .lc{padding:12px;border-radius:16px;background:var(--weak)}.lc b{display:block;font-weight:600}.lc small{color:var(--dim);font-size:12px}
 
@@ -139,17 +140,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .scrim{position:absolute;inset:0;z-index:40;background:#1c1c1c66;animation:fade .25s both}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;max-height:88%;overflow-y:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:22px 20px 26px;animation:shup .36s cubic-bezier(.2,.9,.2,1) both;scrollbar-width:none}
 .sheet h3{font:600 22px/28px var(--ui);letter-spacing:-.02em;margin:0 0 2px}
-.sheet h3 em{font-style:normal;color:var(--acc)}
+.sheet h3 em{font-style:normal;color:var(--dim)}
 .sheet p{margin:0 0 12px;color:var(--dim);font:400 14px/20px var(--ui)}
 .o{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid var(--line)}
 .o .ph{flex:none;width:48px;height:48px;border-radius:12px}
 .o .g{flex:1;min-width:0}.o b{display:block;font:600 15px/20px var(--ui)}.o small{display:block;font:400 12px/16px var(--ui);color:var(--dim)}
 .t1{font-style:normal;font-weight:600;color:var(--acc)}
+.o.add{border-top:0;padding:4px 0 12px}.plus{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;font:400 26px/1 var(--ui)}
+.ownrow{display:flex;gap:8px;padding:4px 0 12px}.ownrow input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:400 16px/22px var(--ui)}.ownrow button{flex:none;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px/20px var(--ui)}
+.edit{font:600 13px/18px var(--ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.fld span{font:500 14px/20px var(--ui)}
 .fld input{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px/22px var(--ui)}
 .share{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px}.share .map{height:200px}
 .share .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-.share .cap b{font:600 17px/22px var(--ui);letter-spacing:-.015em}.share .cap small{font:700 14px/1 var(--ui);color:var(--acc);letter-spacing:-.02em}
+.share .cap b{display:block;font:600 17px/22px var(--ui);letter-spacing:-.015em}.cur{display:block;font:400 12px/16px var(--ui);font-style:normal;color:var(--dim)}.share .cap small{font:700 14px/1 var(--ui);color:var(--acc);letter-spacing:-.02em}
 .toast{position:absolute;left:50%;bottom:110px;z-index:60;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font:600 13px/18px var(--ui);white-space:nowrap;animation:rise .3s both}
 .conf{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden}
 .conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall 2.3s cubic-bezier(.2,.6,.4,1) both}
@@ -206,11 +210,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
     <div><p class="lab">Steps</p><ol class="steps" id="steps"></ol></div>
     <div><p class="lab">What is different from prototype 4</p><ul class="notes">
       <li><b>The map is Denver.</b> Real streets, the Platte, the parks. The view moves to fit your places as you add them.</li>
-      <li><b>The look is Benable’s.</b> Inter, the purple button, white rounded sheets. No paper color and no serif type.</li>
+      <li><b>The look is Benable’s, with little purple.</b> Inter, black buttons, white rounded sheets. Purple marks only the places you chose.</li>
+      <li><b>Add my own rec is first.</b> It sits at the top of every picker, above the suggestions.</li>
+      <li><b>It is called curation.</b> Only five fit, it is yours and not a ranking, and you can edit it any time.</li>
       <li><b>The flow is the same.</b> Invite, five sentences, your map, name and number last, profile.</li>
     </ul></div>
     <div><button type="button" class="ghost" data-a="restart">Start over</button></div>
-    <div class="fineprint"><p>Everything here is proposed. People and quotes are placeholders. Five of the sixteen places are pinned by street address from memory, so they can be a block off. Most place photos are stand-ins. Map data © OpenStreetMap, OpenMapTiles.</p>
+    <div class="fineprint"><p>Everything here is proposed. People and quotes are placeholders. Five of the sixteen places are pinned by street address from memory, so they can be a block off. A place you type yourself is pinned near downtown, since there is no real search here. Most place photos are stand-ins. Map data © OpenStreetMap, OpenMapTiles.</p>
       <details><summary>Photo credits</summary><ul id="credits"></ul></details></div>
   </aside>
   <div class="bar"><div class="seg" id="who-m"></div><button type="button" class="ghost" data-a="restart" aria-label="Start over">↺</button></div>
@@ -244,7 +250,8 @@ var MAYA = ['hopalley','crema','eltaco','regal','littleman'];
 var STEPS = ['invite','write','map','home'];
 var LABEL = {invite:'The invite',write:'Five sentences',map:'Your map',home:'Your profile'};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function ph(k){return '<span class="ph ph-'+k+'"></span>';}
+function own(k){return k.indexOf('own')===0;}
+function ph(k){return own(k)?'<span class="ph own">'+esc(PL[k][0].charAt(0).toUpperCase())+'</span>':'<span class="ph ph-'+k+'"></span>';}
 function av(k,z){return '<span class="av av-'+k+'" style="--z:'+(z||32)+'px"></span>';}
 function nm(k){return PL[k][0];}
 /* lat, lon to pixels on the Denver picture (web mercator) */
@@ -258,9 +265,9 @@ function has(){return S.p!=='new';}
 function onl(k){return has()&&LISTS[k];}
 function cur(){return STEPS[S.i];}
 function five(){return S.five.filter(Boolean);}
-function label5(){var c={},best=null;five().forEach(function(k){var h=PL[k][2];c[h]=(c[h]||0)+1;if(!best||c[h]>c[best])best=h;});return best&&c[best]>=2?best+' Regular':'All-Over Denverite';}
+function label5(){var c={},best=null;five().forEach(function(k){var h=PL[k][2];c[h]=(c[h]||0)+1;if(!best||c[h]>c[best])best=h;});return best&&best!=='Denver'&&c[best]>=2?best+' Regular':'All-Over Denverite';}
 function hoods(){var h={};five().forEach(function(k){h[PL[k][2]]=1;});return Object.keys(h).length;}
-function options(i){return SENT[i][1].concat(ALL).filter(function(k,j,a){return a.indexOf(k)===j&&(S.five.indexOf(k)<0||S.five[i]===k);}).sort(function(a,b){return (onl(b)?1:0)-(onl(a)?1:0);}).slice(0,6);}
+function options(i){return SENT[i][1].concat(ALL).filter(function(k,j,a){return !own(k)&&a.indexOf(k)===j&&(S.five.indexOf(k)<0||S.five[i]===k);}).sort(function(a,b){return (onl(b)?1:0)-(onl(a)?1:0);}).slice(0,5);}
 function ensure(){if(S.i>=2)S.five.forEach(function(k,i){if(!k)S.five[i]=options(i)[0];});if(S.i>=3)S.signed=true;}
 function matches(){var m=five();return CRK.map(function(c){return [c,CR[c].top.filter(function(k){return m.indexOf(k)>-1;}).length];}).filter(function(x){return x[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,2);}
 
@@ -274,9 +281,9 @@ function map(keys,o){
     s=Math.min((w-2*pad)/Math.max(x1-x0,1),(h-2*pad)/Math.max(y1-y0,1),.7);s=Math.max(s,Math.max(w/M.W,h/M.H));cx=(x0+x1)/2;cy=(y0+y1)/2;
     cx=Math.max(w/2/s,Math.min(M.W-w/2/s,cx));cy=Math.max(h/2/s,Math.min(M.H-h/2/s,cy));}
   var P=keys.map(px),segs='';
-  for(var i=1;i<P.length;i++)segs+='<line class="seg-l" style="--i:'+i+'" x1="'+P[i-1][0].toFixed(1)+'" y1="'+P[i-1][1].toFixed(1)+'" x2="'+P[i][0].toFixed(1)+'" y2="'+P[i][1].toFixed(1)+'" stroke="#7a5cfa" stroke-width="'+(3/s).toFixed(2)+'" stroke-dasharray="'+(1/s).toFixed(2)+' '+(8/s).toFixed(2)+'" stroke-linecap="round"/>';
+  for(var i=1;i<P.length;i++)segs+='<line class="seg-l" style="--i:'+i+'" x1="'+P[i-1][0].toFixed(1)+'" y1="'+P[i-1][1].toFixed(1)+'" x2="'+P[i][0].toFixed(1)+'" y2="'+P[i][1].toFixed(1)+'" stroke="#1c1c1c" stroke-width="'+(3/s).toFixed(2)+'" stroke-dasharray="'+(1/s).toFixed(2)+' '+(8/s).toFixed(2)+'" stroke-linecap="round"/>';
   return '<div class="world" style="--s:'+s.toFixed(4)+';width:'+M.W+'px;height:'+M.H+'px;transform:translate('+(-cx*s).toFixed(1)+'px,'+(-cy*s).toFixed(1)+'px) scale('+s.toFixed(4)+')"><svg viewBox="0 0 '+M.W+' '+M.H+'" aria-hidden="true">'+segs+'</svg>'+
-    keys.map(function(k,i){return '<span class="pw'+(S.sel===k?' top':'')+'" style="left:'+P[i][0].toFixed(1)+'px;top:'+P[i][1].toFixed(1)+'px"><'+(o.sel?'button type="button" data-a="sel" data-k="'+k+'" aria-label="'+esc(nm(k))+'"':'span')+' class="pin ph-'+k+(S.last===k?' new':'')+(S.sel===k?' sel':'')+'" style="--i:'+i+';--pz:'+(o.pz||40)+'px">'+(o.num===false?'':'<em>'+(S.five.indexOf(k)>-1&&o.mine!==false?S.five.indexOf(k)+1:i+1)+'</em>')+'</'+(o.sel?'button':'span')+'></span>';}).join('')+
+    keys.map(function(k,i){return '<span class="pw'+(S.sel===k?' top':'')+'" style="left:'+P[i][0].toFixed(1)+'px;top:'+P[i][1].toFixed(1)+'px"><'+(o.sel?'button type="button" data-a="sel" data-k="'+k+'" aria-label="'+esc(nm(k))+'"':'span')+' class="pin '+(own(k)?'own':'ph-'+k)+(S.last===k?' new':'')+(S.sel===k?' sel':'')+'" style="--i:'+i+';--pz:'+(o.pz||40)+'px">'+(own(k)?esc(nm(k).charAt(0).toUpperCase()):'')+(o.num===false?'':'<em>'+(S.five.indexOf(k)>-1&&o.mine!==false?S.five.indexOf(k)+1:i+1)+'</em>')+'</'+(o.sel?'button':'span')+'></span>';}).join('')+
     '</div><span class="attr">© OpenStreetMap</span>';
 }
 
@@ -284,25 +291,25 @@ var SC = {};
 SC.invite = function(){
   var top=S.p==='amb'?'<span class="chip inv glass"><span class="col">'+COLUMBINE+'</span>Olivia invited you as an ambassador</span>':S.p==='has'?'<span class="chip inv glass">'+av('jules',28)+'Welcome back, Jules</span>':'<span class="chip inv glass">'+av('maya',28)+'Maya invited you to Benable Denver</span>';
   return '<div class="map anim fadeb">'+map(MAYA,{w:375,h:330,pz:38,mine:false,pad:62})+'<div class="mtop">'+top+'</div></div>'+
-    '<div class="b"><h1>Five sentences.<br><em>One map of Denver.</em></h1>'+
-    '<ol>'+[0,1,2].map(function(i){return '<li style="--i:'+i+'">'+SENT[i][0]+'<b>'+esc(nm(MAYA[i]))+'</b>.</li>';}).join('')+'</ol><div class="by">'+av('maya',22)+'<span>Maya’s Denver · 5 places</span></div></div>'+
-    '<div class="f"><button type="button" class="btn" data-a="next">Write mine</button></div>';
+    '<div class="b"><h1>Curate your Denver.<br><em>Five places, one map.</em></h1>'+
+    '<ol>'+[0,1,2].map(function(i){return '<li style="--i:'+i+'">'+SENT[i][0]+'<b>'+esc(nm(MAYA[i]))+'</b>.</li>';}).join('')+'</ol><div class="by">'+av('maya',22)+'<span>Curated by Maya · only her five</span></div></div>'+
+    '<div class="f"><button type="button" class="btn" data-a="next">Curate mine</button></div>';
 };
 SC.write = function(){
   var n=five().length,nx=S.five.indexOf(null);
   return '<div class="map fadeb">'+map(five(),{w:375,h:214,pz:32,pad:30})+'<div class="mtop"><span class="chip glass">'+(n?n+' of 5 on your map':'Your map of Denver starts empty')+'</span></div></div>'+
-    '<div class="b"><div class="prog">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<n?'on':'')+'"></i>';}).join('')+'</div>'+
+    '<div class="b"><div class="prog">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<n?'on':'')+'"></i>';}).join('')+'</div><p class="k">Only five fit. Pick the ones you’d really send a friend to.</p>'+
     SENT.map(function(x,i){var k=S.five[i];return '<p class="sn" style="--i:'+i+'">'+x[0]+'<button type="button" class="blank'+(k?'':' empty')+(i===nx?' next':'')+(k&&S.last===k?' new':'')+'" data-a="blank" data-k="'+i+'" aria-label="'+(k?esc(nm(k)):'Choose a place')+'">'+(k?esc(nm(k)):'')+'</button>.</p>';}).join('')+
     '</div><div class="f"><button type="button" class="btn" data-a="next"'+(n<5?' disabled':'')+'>'+(n<5?(5-n)+' to go':'See my map')+'</button></div>';
 };
 function blankSheet(i){
   return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>'+SENT[i][0]+'<em>…</em></h3><p>'+(has()?'Places from your lists come first.':'Pick one. You can change it later.')+'</p>'+
-    options(i).map(function(k){return '<button type="button" class="o" data-a="choose" data-k="'+k+'">'+ph(k)+'<span class="g"><b>'+esc(nm(k))+'</b><small>'+PL[k][1]+' · '+PL[k][2]+(onl(k)?' · <i class="t1">On your list</i>':'')+'</small></span></button>';}).join('')+
-    '<div class="o" style="color:var(--dim)">Search for another place goes here.</div></div>';
+    '<div id="ownbox"><button type="button" class="o add" data-a="ownopen"><span class="plus">+</span><span class="g"><b>Add my own rec</b><small>Any place in Denver. It goes straight on your map.</small></span></button></div>'+
+    options(i).map(function(k){return '<button type="button" class="o" data-a="choose" data-k="'+k+'">'+ph(k)+'<span class="g"><b>'+esc(nm(k))+'</b><small>'+PL[k][1]+' · '+PL[k][2]+(onl(k)?' · <i class="t1">On your list</i>':'')+'</small></span></button>';}).join('')+'</div>';
 }
 SC.map = function(){
-  return '<div class="map anim">'+map(S.five,{w:375,h:400,sel:true,pad:60,pz:42})+'<div class="mtop"><span class="chip glass">'+esc(S.name)+'’s Denver</span><span class="chip glass">'+label5()+'</span></div></div>'+
-    '<div class="sheet2"><div class="sb"><h2>Five places, '+hoods()+' neighborhood'+(hoods()===1?'':'s')+'</h2>'+
+  return '<div class="map anim">'+map(S.five,{w:375,h:400,sel:true,pad:60,pz:42})+'<div class="mtop"><span class="chip glass">Curated by '+esc(S.name)+'</span><span class="chip glass">'+label5()+'</span></div></div>'+
+    '<div class="sheet2"><div class="sb"><h2>'+esc(S.name)+'’s Denver</h2><p class="k" style="margin:-4px 0 8px">Five places, '+hoods()+' neighborhood'+(hoods()===1?'':'s')+'. Your curation, not a ranking. <button type="button" class="edit" data-a="step" data-k="1">Edit my five</button></p>'+
     S.five.map(function(k,i){return '<button type="button" class="ln'+(S.sel===k?' sel':'')+'" data-a="sel" data-k="'+k+'"><i class="n">'+(i+1)+'</i><span>'+SENT[i][0]+'<b>'+esc(nm(k))+'</b>.</span></button>';}).join('')+
     (S.signed?'<p class="k" style="margin:14px 0 4px">Closest to your five</p>'+matches().map(function(x){var c=x[0];return '<div class="mr">'+av(c,38)+'<span class="g"><b>'+CR[c].n+'</b><small>'+x[1]+' of your five in common</small></span><button type="button" class="fol'+(S.follow[c]?' on':'')+'" data-a="follow" data-k="'+c+'">'+(S.follow[c]?'Following':'Follow')+'</button></div>';}).join(''):'')+
     '</div><div class="f">'+(S.signed?'<button type="button" class="btn" data-a="share">Share my map</button><button type="button" class="btn alt" data-a="next">My profile</button>':'<button type="button" class="btn" data-a="sign">'+(has()?'Add it to my profile':'Put my name on it')+'</button>')+'</div></div>';
@@ -315,13 +322,13 @@ function signSheet(){
 }
 function shareSheet(){
   return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>Send your <em>Denver</em></h3><p>This is what a friend sees. Tapping it starts their own five sentences.</p>'+
-    '<div class="share"><div class="map">'+map(S.five,{w:335,h:200,pz:32,pad:30})+'</div><div class="cap"><b>'+esc(S.name)+'’s Denver</b><small>benable</small></div></div>'+
+    '<div class="share"><div class="map">'+map(S.five,{w:335,h:200,pz:32,pad:30})+'</div><div class="cap"><span><b>'+esc(S.name)+'’s Denver</b><i class="cur">Five places, curated by '+esc(S.name)+'</i></span><small>benable</small></div></div>'+
     '<button type="button" class="btn" data-a="copied">Copy link</button><button type="button" class="btn alt" data-a="close">Not now</button></div>';
 }
 SC.home = function(){
   var ls={};Object.keys(LISTS).forEach(function(k){ls[LISTS[k]]=(ls[LISTS[k]]||0)+1;});
-  return '<div class="top"><span>Profile</span><small>'+esc(S.name)+'</small></div><div class="b"><div class="hd">'+av('jules',56)+'<span><b>'+esc(S.name)+'</b><small>Denver · '+label5()+'</small>'+(S.p==='amb'?'<br><span class="badge"><span class="col">'+COLUMBINE+'</span>Denver ambassador</span>':'')+'</span></div>'+
-    '<div class="card"><div class="hdr"><span>My Denver</span><small>5 places</small></div><div class="map">'+map(S.five,{w:333,h:188,pz:30,pad:28})+'</div>'+
+  return '<div class="top"><span>Profile</span><small>'+esc(S.name)+'</small></div><div class="b"><div class="hd">'+av('jules',56)+'<span><b>'+esc(S.name)+'</b><small>Denver curator · '+label5()+'</small>'+(S.p==='amb'?'<br><span class="badge"><span class="col">'+COLUMBINE+'</span>Denver ambassador</span>':'')+'</span></div>'+
+    '<div class="card"><div class="hdr"><span>My Denver</span><small>Curated · 5 of 5</small></div><div class="map">'+map(S.five,{w:333,h:188,pz:30,pad:28})+'</div>'+
     S.five.map(function(k,i){return '<div class="row">'+ph(k)+'<span class="g"><b>'+esc(nm(k))+'</b><small>'+SHORT[i]+'</small></span><i class="n">'+(i+1)+'</i></div>';}).join('')+'</div>'+
     (has()?'<p class="k">Your lists</p><div class="lists">'+Object.keys(ls).map(function(n){return '<div class="lc"><b>'+n+'</b><small>'+ls[n]+' place'+(ls[n]>1?'s':'')+'</small></div>';}).join('')+'</div>':'<p class="p" style="font-size:14px;line-height:20px">Lists you make later show up here, under your map.</p>')+
     '</div><div class="f"><button type="button" class="btn" data-a="share">Share my map</button></div>';
@@ -341,7 +348,7 @@ function go(i){S.i=Math.max(0,Math.min(STEPS.length-1,i));S.sel=null;mount();}
 function overlay(html,k){closeOv();var w=document.createElement('div');w.className='ov';w.innerHTML=html;if(k!==undefined)w.dataset.k=k;scr().appendChild(w);return w;}
 function closeOv(){var o=phone.querySelector('.ov');if(o)o.remove();}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;scr().appendChild(d);timers.push(setTimeout(function(){d.remove();},1800));}
-function confetti(){var c=document.createElement('div'),cols=['#7a5cfa','#feb647','#ff8fb1','#8fd3c1'],h='';c.className='conf';for(var i=0;i<34;i++)h+='<i style="left:'+((i*29+7)%100)+'%;background:'+cols[i%4]+';animation-delay:'+((i*53)%700)+'ms;transform:rotate('+(i*37%180)+'deg)"></i>';c.innerHTML=h;scr().appendChild(c);timers.push(setTimeout(function(){c.remove();},3200));}
+function confetti(){var c=document.createElement('div'),cols=['#1c1c1c','#feb647','#ff8fb1','#7a5cfa'],h='';c.className='conf';for(var i=0;i<34;i++)h+='<i style="left:'+((i*29+7)%100)+'%;background:'+cols[i%4]+';animation-delay:'+((i*53)%700)+'ms;transform:rotate('+(i*37%180)+'deg)"></i>';c.innerHTML=h;scr().appendChild(c);timers.push(setTimeout(function(){c.remove();},3200));}
 var ACT = {
   next:function(){go(S.i+1);},
   restart:function(){S=fresh(S.p);mount();},
@@ -355,8 +362,12 @@ var ACT = {
   follow:function(k,el){S.follow[k]=!S.follow[k];el.classList.toggle('on',!!S.follow[k]);el.textContent=S.follow[k]?'Following':'Follow';},
   share:function(){overlay(shareSheet());},
   copied:function(){closeOv();toast('Link copied');},
+  ownopen:function(){var b=phone.querySelector('#ownbox');b.innerHTML='<div class="ownrow"><input id="own" type="text" placeholder="Name of the place" maxlength="28" autocomplete="off" aria-label="Name of the place"><button type="button" data-a="addown">Add</button></div>';b.querySelector('input').focus();},
+  addown:function(){var el=phone.querySelector('#own'),v=el.value.trim(),i=+phone.querySelector('.ov').dataset.k;if(!v){el.focus();return;}var k='own'+i,d=[[.006,-.004],[-.004,.012],[.003,.02],[-.009,-.008],[.012,.01]][i];PL[k]=[v,'Your rec','Denver',39.7392+d[0],-104.9903+d[1]];closeOv();S.five[i]=k;S.last=k;refresh();S.last=null;},
   close:function(){closeOv();}
 };
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='own')ACT.addown();});
+document.addEventListener('input',function(e){if(e.target.id!=='own')return;var q=e.target.value.trim().toLowerCase();phone.querySelectorAll('.sheet .o[data-k]').forEach(function(o){o.style.display=!q||nm(o.getAttribute('data-k')).toLowerCase().indexOf(q)>-1?'':'none';});});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');if(ACT[a])ACT[a](b.getAttribute('data-k'),b);});
 function rail(){
   var w=[['new','New'],['has','Has lists'],['amb','Ambassador']].map(function(x){return '<button type="button" class="'+(S.p===x[0]?'on':'')+'" data-a="who" data-k="'+x[0]+'">'+x[1]+'</button>';}).join('');
