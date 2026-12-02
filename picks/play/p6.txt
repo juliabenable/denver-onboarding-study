@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .o .ph{flex:none;width:48px;height:48px;border-radius:12px}
 .o .g{flex:1;min-width:0}.o b{display:block;font:600 15px/20px var(--ui)}.o small{display:block;font:400 12px/16px var(--ui);color:var(--dim)}
 .t1{font-style:normal;font-weight:600;color:var(--acc)}
-.o.add{border-top:0;padding:4px 0 12px}.plus{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;font:400 26px/1 var(--ui)}
+.o.add{border-top:0;padding:4px 0 12px}.plus{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--weak);border:1.5px dashed #1c1c1c40;color:var(--ink);font:400 26px/1 var(--ui)}
 .ownrow{display:flex;gap:8px;padding:4px 0 12px}.ownrow input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:400 16px/22px var(--ui)}.ownrow button{flex:none;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px/20px var(--ui)}
 .edit{font:600 13px/18px var(--ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.fld span{font:500 14px/20px var(--ui)}
