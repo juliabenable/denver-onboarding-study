@@ -177,6 +177,40 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
 .cvw{display:grid;place-items:center;margin:0 0 14px}.cvw canvas,.cvw img{display:block;height:330px;width:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 6px 20px #0000002e}
+/* big photo cards */
+.cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:3px 20px 8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.pc{flex:none;position:relative;width:150px;height:198px;border-radius:20px;overflow:hidden;scroll-snap-align:start;background-color:#ddd;background-size:cover;background-position:center;color:#fff;text-align:left;transition:transform .2s}
+.pc.own,.gc.own{background-image:linear-gradient(135deg,#fa7e1e,#d62976,#962fbf)}
+.pc::before,.gc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 42%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82))}
+.pc span{position:absolute;left:12px;right:12px}
+.pc .q{top:11px;right:44px;font:500 12.5px/16px var(--ui);opacity:.95}
+.pc .no{left:auto;right:10px;top:10px;width:26px;height:26px;border-radius:13px;padding:2.5px;background:var(--story)}
+.pc .no b{display:block;height:100%;border-radius:50%;background:#fff;color:var(--ink);font:700 11.5px/21px var(--ui);text-align:center}
+.pc .nm{bottom:28px;font:600 16px/20px var(--ui);letter-spacing:-.01em}
+.pc .hd2{bottom:11px;font:500 11.5px/14px var(--ui);opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc.sel{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ink)}
+.cards.sm .pc{width:132px;height:172px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--weak);font:500 12px/16px var(--ui);color:var(--ink)}
+button.pill{background:var(--ink);color:#fff;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{position:relative;aspect-ratio:1/1.12;border-radius:18px;overflow:hidden;background-color:#ddd;background-size:cover;background-position:center;color:#fff;text-align:left}
+.gc::before{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82))}
+.gc span{position:absolute;left:12px;right:12px}
+.gc .nm{bottom:27px;font:600 15px/19px var(--ui);letter-spacing:-.01em}
+.gc .hd2{bottom:10px;font:500 11.5px/14px var(--ui);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc .tg{left:10px;right:auto;top:10px;padding:4px 9px;border-radius:999px;background:#fff;color:var(--ink);font:600 11px/14px var(--ui);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gc.addc{display:grid;place-items:center;align-content:center;gap:8px;background:var(--weak);border:1.5px dashed #1c1c1c40;color:var(--ink);text-align:center}
+.gc.addc::before{display:none}
+.gc.addc span{position:static}
+.gc.addc .pl{width:44px;height:44px;border-radius:22px;padding:2.5px;background:var(--story)}
+.gc.addc .pl b{display:grid;place-items:center;height:100%;border-radius:50%;background:#fff;font:400 24px/1 var(--ui)}
+.gc.addc .t{font:600 15px/19px var(--ui)}.gc.addc small{font:400 12px/16px var(--ui);color:var(--dim);padding:0 10px}
+.sheet2 .sb{padding-top:10px}
+.sheet2 h2{margin:0}.h2r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.meta{flex-wrap:nowrap;overflow:hidden;margin-bottom:10px}.pill{white-space:nowrap}
+.s-map>.map{bottom:50%}.s-map .sheet2{top:46%}.s-map .pc{height:176px}
+.pc .ini2,.gc .ini2{position:absolute;left:0;right:0;top:50%;transform:translateY(-75%);text-align:center;font:700 44px/1 var(--ui);opacity:.92}
+.grid2+.lbl{margin-top:16px}
 /* per creator */
 .rail select,.bar select{width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:500 15px/20px var(--ui);color:var(--ink)}
 .bar select{flex:1}
@@ -196,7 +230,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <div class="app">
   <aside class="rail">
     <div><p class="kick">Benable Denver · prototype 8</p><h1>Each creator’s own Denver</h1>
-      <p>The dinner idea in the new design. Pick who is holding the phone and the flow fills with that person’s real recs: their Benable lists, plus places named in their TikTok and Instagram posts.</p></div>
+      <p>The dinner idea in the new design, with big photo tiles. Pick who is holding the phone and the flow fills with that person’s real recs: their Benable lists, plus places named in their TikTok and Instagram posts.</p></div>
     <div><p class="lab">Who is holding the phone</p><select id="who" aria-label="Creator"></select></div>
     <div><p class="lab">Steps</p><ol class="steps" id="steps"></ol></div>
     <div><p class="lab">What is real, what is not</p><ul class="notes">
@@ -255,6 +289,10 @@ function pic(k){if(own(k))return -1;var r=S.who!=null&&recOf(k);return r&&r[5]>-
 function bgs(i){return i>-1?' style="background-image:url('+PH[i]+')"':'';}
 function ph(k){var i=pic(k);return '<span class="ph'+(i>-1?'':' own')+'"'+bgs(i)+'>'+(i>-1?'':esc(nm(k).charAt(0).toUpperCase()))+'</span>';}
 function av(p,z){return '<span class="av'+(p.av>-1?'':' ini')+'" style="--z:'+(z||32)+'px'+(p.av>-1?';background-image:url('+PH[p.av]+')':'')+'">'+(p.av>-1?'':esc(p.n[0]))+'</span>';}
+function sub(k){if(own(k))return 'Your rec';var r=recOf(k);if(r)return r[2]||(r[3]>-1?me().lists[r[3]]:'From your '+SRC[r[1]]);return ALSO[k]?ALSO[k].length+' people here recommend it':'';}
+function tile(k){var i=pic(k);return [i>-1?'':' own',bgs(i),i>-1?'':'<span class="ini2">'+esc(nm(k).charAt(0).toUpperCase())+'</span>'];}
+function card(k,i,top){var t=tile(k);return '<button type="button" class="pc'+t[0]+(S.sel===k?' sel':'')+'" data-a="sel" data-k="'+k+'"'+t[1]+' aria-label="'+esc(nm(k))+'"><span class="q">'+top+'</span><span class="no"><b>'+(i+1)+'</b></span>'+t[2]+'<span class="nm">'+esc(nm(k))+'</span><span class="hd2">'+esc(sub(k))+'</span></button>';}
+function gt(k,line,tag){var t=tile(k);return '<button type="button" class="gc'+t[0]+'" data-a="choose" data-k="'+k+'"'+t[1]+'>'+(tag?'<span class="tg">'+tag+'</span>':'')+t[2]+'<span class="nm">'+esc(PLS[k].n)+'</span><span class="hd2">'+esc(line)+'</span></button>';}
 function cnt(src){return me().r.filter(function(r){return r[1]===src;}).length;}
 function subOf(r){var a=[];if(r[2])a.push(r[2]);a.push(r[1]==='b'?'From your list “'+me().lists[r[3]]+'”':'From your '+SRC[r[1]]);return a.join(' · ');}
 function options(i){
@@ -332,17 +370,18 @@ SC.write = function(){
     '</div><div class="f"><button type="button" class="btn" data-a="next"'+(n<5?' disabled':'')+'>'+(n<5?(5-n)+' to go':'See my map')+'</button></div>';
 };
 function blankSheet(i){
-  var o=options(i),mine=o.mine.slice(0,6),pop=o.pop.slice(0,mine.length?3:6);
-  return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>'+SENT[i][0]+'<em>…</em></h3><p>'+(mine.length?'Your own recs come first.':'Pick one, or add your own.')+'</p>'+
-    '<div id="ownbox"><button type="button" class="o add" data-a="ownopen"><span class="plus">+</span><span class="g"><b>Add my own rec</b><small>Any place in Denver. It goes straight on your map.</small></span></button></div>'+
-    (mine.length?'<p class="lbl">Your recs</p>'+mine.map(function(r){return '<button type="button" class="o" data-a="choose" data-k="'+r[0]+'">'+ph(r[0])+'<span class="g"><b>'+esc(PLS[r[0]].n)+'</b><small>'+esc(subOf(r))+'</small></span></button>';}).join(''):'')+
-    (pop.length?'<p class="lbl">Loved at the table</p>'+pop.map(function(p){return '<button type="button" class="o" data-a="choose" data-k="'+p+'">'+ph(p)+'<span class="g"><b>'+esc(PLS[p].n)+'</b><small>'+ALSO[p].length+' people here recommend it</small></span></button>';}).join(''):'')+'</div>';
+  var o=options(i),mine=o.mine.slice(0,5),pop=o.pop.slice(0,mine.length?4:5);
+  var add='<button type="button" class="gc addc" data-a="ownopen"><span class="pl"><b>+</b></span><span class="t">Add my own rec</span><small>Any place in Denver</small></button>';
+  var pt=pop.map(function(q){return gt(q,ALSO[q].length+' people here recommend it');}).join('');
+  return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>'+SENT[i][0]+'<em>…</em></h3><p>'+(mine.length?'Your own recs come first.':'Pick one, or add your own.')+'</p><div id="ownbox"></div>'+
+    (mine.length?'<div class="grid2">'+add+mine.map(function(r){return gt(r[0],r[2]||(r[3]>-1?me().lists[r[3]]:''),r[1]==='b'?'Your list':'Your '+SRC[r[1]]);}).join('')+'</div>'+(pt?'<p class="lbl">Loved at the table</p><div class="grid2">'+pt+'</div>':'')
+      :'<div class="grid2">'+add+pt+'</div>')+'</div>';
 }
 SC.map = function(){
   var p=me(),f=esc(first(p.n)),mt=S.signed?matches():[];
   return '<div class="map anim">'+map(S.five,{sel:true,live:true,pad:46,pz:48,top:44})+ATTR+'<div class="mtop"><span class="chip glass">Curated by '+f+'</span><span class="chip glass">@'+esc(p.ig||p.tt)+'</span></div></div>'+
-    '<div class="sheet2"><div class="sb"><h2>'+f+'’s Denver</h2><p class="k" style="margin:-4px 0 8px">Five places. Your curation, not a ranking. <button type="button" class="edit" data-a="step" data-k="2">Edit my five</button></p>'+
-    S.five.map(function(k,i){return '<button type="button" class="ln'+(S.sel===k?' sel':'')+'" data-a="sel" data-k="'+k+'"><i class="n">'+(i+1)+'</i><span>'+SENT[i][0]+'<b>'+esc(nm(k))+'</b>.</span></button>';}).join('')+
+    '<div class="sheet2"><div class="sb"><div class="h2r"><h2>'+f+'’s Denver</h2><button type="button" class="pill" data-a="step" data-k="2">Edit my five</button></div><div class="meta"><span class="pill">5 places</span>'+(p.r.length?'<span class="pill">from '+plural(p.r.length,'rec')+'</span>':'')+'<span class="pill">Curated, not ranked</span></div>'+
+    '<div class="cards">'+S.five.map(function(k,i){return card(k,i,SENT[i][0].trim()+'…');}).join('')+'</div>'+
     (mt.length?'<p class="k" style="margin:14px 0 4px">Closest to your five</p>'+mt.map(function(x){var q=PP[x[0]];return '<div class="mr">'+av(q,38)+'<span class="g"><b>'+esc(q.n)+'</b><small>'+(x[1]?x[1]+' of your five in common':plural(x[2],'place')+' in common')+'</small></span><button type="button" class="fol'+(S.follow[x[0]]?' on':'')+'" data-a="follow" data-k="'+x[0]+'">'+(S.follow[x[0]]?'Following':'Follow')+'</button></div>';}).join(''):'')+
     '</div><div class="f">'+(S.signed?'<button type="button" class="btn" data-a="share">Share my map</button><button type="button" class="btn alt" data-a="next">My profile</button>':'<button type="button" class="btn" data-a="sign">Add it to my profile</button>')+'</div></div>';
 };
@@ -412,7 +451,7 @@ SC.home = function(){
   var p=me(),ls={};p.r.forEach(function(r){if(r[3]>-1)ls[r[3]]=(ls[r[3]]||0)+1;});
   return '<div class="top"><span>Profile</span><small>@'+esc(p.ig||p.tt)+'</small></div><div class="b"><div class="hd">'+av(p,56)+'<span><b>'+esc(p.n)+'</b><small>Denver curator · '+plural(p.r.length,'place')+'</small></span></div>'+
     '<div class="card"><div class="hdr"><span>My Denver</span><small>Curated · 5 of 5</small></div><div class="map">'+map(S.five,{pz:32,pad:28})+'<span class="attr">© OSM</span></div>'+
-    S.five.map(function(k,i){return '<div class="row">'+ph(k)+'<span class="g"><b>'+esc(nm(k))+'</b><small>'+SHORT[i]+'</small></span><i class="n">'+(i+1)+'</i></div>';}).join('')+'</div>'+
+    '<div style="padding:12px 16px 8px"><div class="cards sm" style="margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px">'+S.five.map(function(k,i){return card(k,i,SHORT[i]);}).join('')+'</div></div></div>'+
     (p.lists.length?'<p class="k">Your lists</p><div class="lists">'+p.lists.map(function(n,j){return '<div class="lc"><b>'+esc(n)+'</b><small>'+plural(ls[j]||0,'place')+' in Denver</small></div>';}).join('')+'</div>':'<p class="p" style="font-size:14px;line-height:20px">Lists you make later show up here, under your map.</p>')+
     '</div><div class="f"><button type="button" class="btn" data-a="share">Share my map</button></div>';
 };
@@ -426,7 +465,7 @@ function mount(){
   if(old){old.classList.add('out');setTimeout(function(){old.remove();},250);}
   phone.appendChild(el);rail();hydrate();
 }
-function refresh(){var el=scr(),b=el.querySelector('.b,.sb'),st0=b?b.scrollTop:0;el.classList.add('still');el.innerHTML=SC[cur()]().replace(/class="map anim/g,'class="map');b=el.querySelector('.b,.sb');if(b)b.scrollTop=st0;rail();hydrate();}
+function refresh(){var el=scr(),b=el.querySelector('.b,.sb'),st0=b?b.scrollTop:0,c0=el.querySelector('.cards'),sl=c0?c0.scrollLeft:0;el.classList.add('still');el.innerHTML=SC[cur()]().replace(/class="map anim/g,'class="map');b=el.querySelector('.b,.sb');if(b)b.scrollTop=st0;c0=el.querySelector('.cards');if(c0)c0.scrollLeft=sl;rail();hydrate();}
 function go(i){S.i=Math.max(0,Math.min(STEPS.length-1,i));S.sel=null;mount();}
 function overlay(html,k){closeOv();var w=document.createElement('div');w.className='ov';w.innerHTML=html;if(k!==undefined)w.dataset.k=k;scr().appendChild(w);hydrate();return w;}
 function closeOv(){var o=phone.querySelector('.ov');if(o)o.remove();}
@@ -440,7 +479,7 @@ var ACT = {
   step:function(k){if(S.who==null)return;S.i=+k;S.sel=null;mount();},
   blank:function(i){overlay(blankSheet(+i),i);},
   choose:function(k){var i=+phone.querySelector('.ov').dataset.k;closeOv();put(i,+k);},
-  ownopen:function(){var b=phone.querySelector('#ownbox');b.innerHTML='<div class="ownrow"><input id="own" type="text" placeholder="Name of the place" maxlength="28" autocomplete="off" aria-label="Name of the place"><button type="button" data-a="addown">Add</button></div>';b.querySelector('input').focus();},
+  ownopen:function(){var b=phone.querySelector('#ownbox'),c=phone.querySelector('.addc');if(c)c.style.display='none';b.innerHTML='<div class="ownrow"><input id="own" type="text" placeholder="Name of the place" maxlength="28" autocomplete="off" aria-label="Name of the place"><button type="button" data-a="addown">Add</button></div>';b.querySelector('input').focus();},
   addown:function(){var el=phone.querySelector('#own'),v=el.value.trim(),i=+phone.querySelector('.ov').dataset.k;if(!v){el.focus();return;}var d=[[.006,-.004],[-.004,.012],[.003,.02],[-.009,-.008],[.012,.01]][i];S.own['own'+i]=[v,39.7392+d[0],-104.9903+d[1]];closeOv();put(i,'own'+i);},
   sel:function(k){k=key(k);S.sel=S.sel===k?null:k;refresh();},
   sign:function(){S.signed=true;refresh();confetti();},
@@ -451,7 +490,7 @@ var ACT = {
   close:function(){closeOv();}
 };
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='own')ACT.addown();});
-document.addEventListener('input',function(e){if(e.target.id!=='own')return;var q=e.target.value.trim().toLowerCase();phone.querySelectorAll('.sheet .o[data-k]').forEach(function(o){o.style.display=!q||nm(+o.getAttribute('data-k')).toLowerCase().indexOf(q)>-1?'':'none';});});
+document.addEventListener('input',function(e){if(e.target.id!=='own')return;var q=e.target.value.trim().toLowerCase();phone.querySelectorAll('.sheet .gc[data-k]').forEach(function(o){o.style.display=!q||nm(+o.getAttribute('data-k')).toLowerCase().indexOf(q)>-1?'':'none';});});
 document.addEventListener('change',function(e){if(e.target.id==='who'||e.target.id==='who-m')ACT.who(e.target.value);});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');if(ACT[a])ACT[a](b.getAttribute('data-k'),b);});
 function rail(){
