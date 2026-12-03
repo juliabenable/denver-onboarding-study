@@ -99,8 +99,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .still .sn{animation:none}
 .blank{display:inline;font:600 21px/29px var(--ui);color:var(--acc);border-bottom:2px solid #7a5cfa59;padding:0 1px}
 .blank.empty{display:inline-block;width:108px;height:27px;vertical-align:-5px;border:0;border-radius:8px;background:var(--weak)}
-.blank.next{background:var(--accw);box-shadow:inset 0 0 0 1.5px var(--acc);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{background:#e2d9ff}}
+.blank.next{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);text-align:center;animation:pulse 1.6s ease-in-out infinite}
+.blank.next::after{content:"pick a place";display:block;font:500 13px/27px var(--ui);letter-spacing:0;color:var(--dim)}
+@keyframes pulse{50%{background:var(--weak)}}
 .blank.new{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 
 /* the result map */
