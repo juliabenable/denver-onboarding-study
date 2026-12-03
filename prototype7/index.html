@@ -162,6 +162,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall 2.3s cubic-bezier(.2,.6,.4,1) both}
 @keyframes fall{to{transform:translateY(860px) rotate(720deg);opacity:0}}
 
+.cvw{display:grid;place-items:center;margin:0 0 14px}.cvw canvas,.cvw img{display:block;height:330px;width:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 6px 20px #0000002e}
 @media (max-width:760px){
   html,body{height:100%}
   .app{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;height:100dvh;min-height:0;max-width:none}
@@ -217,7 +218,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
       <li><b>The look is Benable’s, with little purple.</b> Inter, black buttons, white rounded sheets. Purple marks only the places you chose.</li>
       <li><b>Add my own rec is first.</b> It sits at the top of every picker, above the suggestions.</li>
       <li><b>It is called curation.</b> Only five fit, it is yours and not a ranking, and you can edit it any time.</li>
-      <li><b>The flow is the same.</b> Invite, five sentences, your map, name and number last, profile.</li>
+      <li><b>No sign-up step.</b> Invite, five sentences, your map, profile. The “put my name on it” sheet is gone.</li>
     </ul></div>
     <div><button type="button" class="ghost" data-a="restart">Start over</button></div>
     <div class="fineprint"><p>Everything here is proposed. People and quotes are placeholders. Five of the sixteen places are pinned by street address from memory, so they can be a block off. A place you type yourself is pinned near downtown, since there is no real search here. Most place photos are stand-ins. Map © OpenFreeMap, OpenMapTiles, OpenStreetMap.</p>
@@ -268,7 +269,7 @@ function five(){return S.five.filter(Boolean);}
 function label5(){var c={},best=null;five().forEach(function(k){var h=PL[k][2];c[h]=(c[h]||0)+1;if(!best||c[h]>c[best])best=h;});return best&&best!=='Denver'&&c[best]>=2?best+' Regular':'All-Over Denverite';}
 function hoods(){var h={};five().forEach(function(k){h[PL[k][2]]=1;});return Object.keys(h).length;}
 function options(i){return SENT[i][1].concat(ALL).filter(function(k,j,a){return !own(k)&&a.indexOf(k)===j&&(S.five.indexOf(k)<0||S.five[i]===k);}).sort(function(a,b){return (onl(b)?1:0)-(onl(a)?1:0);}).slice(0,5);}
-function ensure(){if(S.i>=2)S.five.forEach(function(k,i){if(!k)S.five[i]=options(i)[0];});if(S.i>=3)S.signed=true;}
+function ensure(){if(S.i>=2)S.five.forEach(function(k,i){if(!k)S.five[i]=options(i)[0];});if(S.i>=2)S.signed=true;}
 function matches(){var m=five();return CRK.map(function(c){return [c,CR[c].top.filter(function(k){return m.indexOf(k)>-1;}).length];}).filter(function(x){return x[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,2);}
 
 /* keys = places to pin, in order. The map itself is built by hydrate() once the box is on the page.
@@ -339,10 +340,67 @@ function signSheet(){
     '<label class="fld"><span>Mobile number</span><input type="tel" placeholder="(303) 555 0142" autocomplete="off"></label>'+
     '<button type="button" class="btn" data-a="dosign">Save my map</button></div>';
 }
+function LL(k){return [PL[k][3],PL[k][4]];}
+function NM(k){return nm(k);}
+function WHO(){return S.name;}
+function TILE(c){return 'tiles/'+c.f;}
+function PSRC(k){if(own(k))return null;var e=document.createElement('i');e.className='ph-'+k;document.body.appendChild(e);var u=getComputedStyle(e).backgroundImage;e.remove();return u&&u.indexOf('url(')===0?u.slice(4,-1).replace(/^["']|["']$/g,''):null;}
+/* ---- the share picture: a 1080 x 1920 story drawn on a canvas, so it leaves the page as a real image ---- */
+var IMG={};
+function img(key,src,cb){if(IMG[key]&&IMG[key].ok)return IMG[key];if(!IMG[key]){var im=new Image();IMG[key]=im;im.onload=function(){im.ok=true;cb&&cb();};im.src=src;}return null;}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fitText(c,t,max){if(c.measureText(t).width<=max)return t;while(t.length>3&&c.measureText(t+'…').width>max)t=t.slice(0,-1);return t.trim()+'…';}
+function cover(c,im,x,y,w,h){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);}
+function ring(c,x0,y0,x1,y1){var g=c.createLinearGradient(x0,y0,x1,y1);[['#feda75',0],['#fa7e1e',.25],['#d62976',.5],['#962fbf',.75],['#4f5bd5',1]].forEach(function(s){g.addColorStop(s[1],s[0]);});return g;}
+function merc(q){var r=q[0]*Math.PI/180;return [(q[1]+180)/360,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2];}
+function draw(){
+  var cv=document.getElementById('cv');if(!cv)return;
+  var c=cv.getContext('2d'),W=1080,H=1920,INK='#1c1c1c',DIM='#717171',F='px Inter, Arial, sans-serif',who=WHO();
+  c.setTransform(1,0,0,1,0,0);c.setLineDash([]);c.fillStyle=ring(c,0,0,W,H);c.fillRect(0,0,W,H);
+  var CW=880,CX=100,PAD=48,MW=CW-2*PAD,MH=620,CH=PAD+124+MH+36+5*96+16+56+PAD,CY=Math.round((H-CH)/2),x=CX+PAD,y=CY+PAD;
+  c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=70;c.shadowOffsetY=24;c.fillStyle='#fff';rr(c,CX,CY,CW,CH,52);c.fill();c.restore();
+  c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=INK;c.font='700 58'+F;c.fillText(fitText(c,who+'’s Denver',MW),x,y+54);
+  c.fillStyle=DIM;c.font='400 30'+F;c.fillText(fitText(c,'Five places, curated by '+who,MW),x,y+100);
+  y+=124;
+  /* the map: the same Denver tiles, fitted to the five */
+  var ms=S.five.map(function(k){return merc(LL(k));}),x0=1,x1=0,y0=1,y1=0;
+  ms.forEach(function(m){x0=Math.min(x0,m[0]);x1=Math.max(x1,m[0]);y0=Math.min(y0,m[1]);y1=Math.max(y1,m[1]);});
+  var k=Math.min((MW-240)/Math.max(x1-x0,1e-9),(MH-290)/Math.max(y1-y0,1e-9),256*Math.pow(2,13.6)),mx=(x0+x1)/2,my=(y0+y1)/2,oy=y+MH/2+62;
+  function P(q){var m=merc(q);return [x+MW/2+(m[0]-mx)*k,oy+(m[1]-my)*k];}
+  c.save();rr(c,x,y,MW,MH,34);c.clip();c.fillStyle='#eef0ea';c.fillRect(x,y,MW,MH);
+  PYR[Math.log(k/256)/Math.LN2<12.4?12:13].forEach(function(ch){var a=P([ch.b[1][0],ch.b[0][1]]),b=P([ch.b[0][0],ch.b[1][1]]);
+    if(b[0]<x||a[0]>x+MW||b[1]<y||a[1]>y+MH)return;var im=img('t'+ch.f,TILE(ch),draw);if(im)c.drawImage(im,a[0],a[1],b[0]-a[0]+1,b[1]-a[1]+1);});
+  var xy=S.five.map(function(q){return P(LL(q));});
+  c.save();c.strokeStyle=INK;c.globalAlpha=.8;c.lineWidth=8;c.lineCap='round';c.setLineDash([.1,20]);c.beginPath();xy.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1]);});c.stroke();c.restore();
+  S.five.forEach(function(q,i){var X=xy[i][0],Y=xy[i][1],w=96,h=118,L=X-w/2,T=Y-h-16,src=PSRC(q),im=src?img('p'+q,src,draw):null;
+    c.save();c.translate(X,Y-12);c.rotate(Math.PI/4);c.fillStyle='#c13584';c.fillRect(-11,-11,22,22);c.restore();
+    c.save();c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillStyle=ring(c,L,T+h,L+w,T);rr(c,L,T,w,h,28);c.fill();c.restore();
+    c.fillStyle='#fff';rr(c,L+7,T+7,w-14,h-14,22);c.fill();
+    c.save();rr(c,L+11,T+11,w-22,h-22,18);c.clip();if(im)cover(c,im,L+11,T+11,w-22,h-22);else{c.fillStyle=ring(c,L,T,L+w,T+h);c.fillRect(L,T,w,h);c.fillStyle='#fff';c.font='700 40'+F;c.textAlign='center';c.textBaseline='middle';c.fillText(NM(q).charAt(0).toUpperCase(),X,T+h/2);}c.restore();
+    c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=8;c.beginPath();c.arc(L-2,Y-22,22,0,7);c.fillStyle='#fff';c.fill();c.restore();
+    c.fillStyle=INK;c.font='700 24'+F;c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,L-2,Y-21);});
+  c.restore();
+  y+=MH+36;c.textBaseline='alphabetic';
+  S.five.forEach(function(q,i){
+    c.fillStyle=ring(c,x,y+60,x+44,y+16);c.beginPath();c.arc(x+22,y+38,22,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+22,y+38,17.5,0,7);c.fill();
+    c.fillStyle=INK;c.font='700 22'+F;c.textAlign='center';c.fillText(i+1,x+22,y+46);
+    c.textAlign='left';c.fillStyle=DIM;c.font='400 25'+F;c.fillText(SENT[i][0].trim()+'…',x+64,y+26);
+    c.fillStyle=INK;c.font='600 36'+F;c.fillText(fitText(c,NM(q),MW-70),x+64,y+66);
+    y+=96;});
+  y+=16;c.fillStyle=INK;c.font='700 40'+F;c.textAlign='left';c.fillText('benable',x,y+42);
+  c.fillStyle=DIM;c.font='400 27'+F;c.textAlign='right';c.fillText('Curate your own five',x+MW,y+40);
+}
 function shareSheet(){
-  return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>Send your <em>Denver</em></h3><p>This is what a friend sees. Tapping it starts their own five sentences.</p>'+
-    '<div class="share"><div class="map">'+map(S.five,{pz:34,pad:30})+'<span class="attr">© OSM</span>'+'</div><div class="cap"><span><b>'+esc(S.name)+'’s Denver</b><i class="cur">Five places, curated by '+esc(S.name)+'</i></span><small>benable</small></div></div>'+
-    '<button type="button" class="btn" data-a="copied">Copy link</button><button type="button" class="btn alt" data-a="close">Not now</button></div>';
+  return '<div class="scrim" data-a="close"></div><div class="sheet"><h3>Share your <em>Denver</em></h3><p>A story-size picture of your five. On a phone, the button opens the share sheet so it can go to your Instagram story.</p>'+
+    '<div class="cvw"><canvas id="cv" width="1080" height="1920" aria-label="'+esc(WHO())+'’s Denver, ready to share"></canvas></div>'+
+    '<button type="button" class="btn" data-a="ig">Share to Instagram</button><button type="button" class="btn alt" data-a="copied">Copy link</button></div>';
+}
+function shareIg(){
+  var cv=document.getElementById('cv');if(!cv)return;var name=WHO().toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-denver.png';
+  function saved(){var sh=phone.querySelector('.ov .sheet');if(!sh)return;var u;try{u=cv.toDataURL('image/jpeg',.9);}catch(e){toast('Could not make the picture');return;}
+    sh.innerHTML='<h3>Save your <em>picture</em></h3><p>Press and hold the picture to save it, then add it to your Instagram story.</p><div class="cvw"><img alt="Your Denver, ready to share" src="'+u+'"></div><button type="button" class="btn alt" data-a="close">Done</button>';}
+  try{cv.toBlob(function(blob){var f;try{f=new File([blob],name,{type:'image/png'});}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).then(function(){closeOv();toast('Shared');},function(){});else saved();},'image/png');}catch(e){saved();}
 }
 SC.home = function(){
   var ls={};Object.keys(LISTS).forEach(function(k){ls[LISTS[k]]=(ls[LISTS[k]]||0)+1;});
@@ -360,7 +418,7 @@ function mount(){
   clearTimers();ensure();
   var old=scr(),el=document.createElement('div');el.className='screen in s-'+cur();el.innerHTML=SC[cur()]();
   if(old){old.classList.add('out');setTimeout(function(){old.remove();},250);}
-  phone.appendChild(el);rail();hydrate();
+  phone.appendChild(el);rail();if(cur()==='map')timers.push(setTimeout(confetti,1300));hydrate();
 }
 function refresh(){var el=scr(),b=el.querySelector('.b,.sb'),st0=b?b.scrollTop:0;el.classList.add('still');el.innerHTML=SC[cur()]().replace(/class="map anim/g,'class="map');b=el.querySelector('.b,.sb');if(b)b.scrollTop=st0;rail();hydrate();}
 function go(i){S.i=Math.max(0,Math.min(STEPS.length-1,i));S.sel=null;mount();}
@@ -379,7 +437,8 @@ var ACT = {
   sign:function(){if(has()){S.signed=true;refresh();confetti();}else overlay(signSheet());},
   dosign:function(){var v=phone.querySelector('#nm').value.trim();S.name=v||'Jules';S.signed=true;closeOv();refresh();confetti();},
   follow:function(k,el){S.follow[k]=!S.follow[k];el.classList.toggle('on',!!S.follow[k]);el.textContent=S.follow[k]?'Following':'Follow';},
-  share:function(){overlay(shareSheet());},
+  share:function(){overlay(shareSheet());draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);},
+  ig:function(){shareIg();},
   copied:function(){closeOv();toast('Link copied');},
   ownopen:function(){var b=phone.querySelector('#ownbox');b.innerHTML='<div class="ownrow"><input id="own" type="text" placeholder="Name of the place" maxlength="28" autocomplete="off" aria-label="Name of the place"><button type="button" data-a="addown">Add</button></div>';b.querySelector('input').focus();},
   addown:function(){var el=phone.querySelector('#own'),v=el.value.trim(),i=+phone.querySelector('.ov').dataset.k;if(!v){el.focus();return;}var k='own'+i,d=[[.006,-.004],[-.004,.012],[.003,.02],[-.009,-.008],[.012,.01]][i];PL[k]=[v,'Your rec','Denver',39.7392+d[0],-104.9903+d[1]];closeOv();S.five[i]=k;S.last=k;refresh();S.last=null;},

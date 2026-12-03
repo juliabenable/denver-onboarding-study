@@ -214,7 +214,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
       <li><b>The look is Benable’s, with little purple.</b> Inter, black buttons, white rounded sheets. Purple marks only the places you chose.</li>
       <li><b>Add my own rec is first.</b> It sits at the top of every picker, above the suggestions.</li>
       <li><b>It is called curation.</b> Only five fit, it is yours and not a ranking, and you can edit it any time.</li>
-      <li><b>The flow is the same.</b> Invite, five sentences, your map, name and number last, profile.</li>
+      <li><b>No sign-up step.</b> Invite, five sentences, your map, profile. The “put my name on it” sheet is gone.</li>
     </ul></div>
     <div><button type="button" class="ghost" data-a="restart">Start over</button></div>
     <div class="fineprint"><p>Everything here is proposed. People and quotes are placeholders. Five of the sixteen places are pinned by street address from memory, so they can be a block off. A place you type yourself is pinned near downtown, since there is no real search here. Most place photos are stand-ins. Map data © OpenStreetMap, OpenMapTiles.</p>
@@ -269,7 +269,7 @@ function five(){return S.five.filter(Boolean);}
 function label5(){var c={},best=null;five().forEach(function(k){var h=PL[k][2];c[h]=(c[h]||0)+1;if(!best||c[h]>c[best])best=h;});return best&&best!=='Denver'&&c[best]>=2?best+' Regular':'All-Over Denverite';}
 function hoods(){var h={};five().forEach(function(k){h[PL[k][2]]=1;});return Object.keys(h).length;}
 function options(i){return SENT[i][1].concat(ALL).filter(function(k,j,a){return !own(k)&&a.indexOf(k)===j&&(S.five.indexOf(k)<0||S.five[i]===k);}).sort(function(a,b){return (onl(b)?1:0)-(onl(a)?1:0);}).slice(0,5);}
-function ensure(){if(S.i>=2)S.five.forEach(function(k,i){if(!k)S.five[i]=options(i)[0];});if(S.i>=3)S.signed=true;}
+function ensure(){if(S.i>=2)S.five.forEach(function(k,i){if(!k)S.five[i]=options(i)[0];});if(S.i>=2)S.signed=true;}
 function matches(){var m=five();return CRK.map(function(c){return [c,CR[c].top.filter(function(k){return m.indexOf(k)>-1;}).length];}).filter(function(x){return x[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,2);}
 
 /* keys = places to pin, in order. o.w, o.h = the size of the box the map sits in, so the view can be fitted to the pins.
@@ -342,7 +342,7 @@ function mount(){
   clearTimers();ensure();
   var old=scr(),el=document.createElement('div');el.className='screen in s-'+cur();el.innerHTML=SC[cur()]();
   if(old){old.classList.add('out');setTimeout(function(){old.remove();},250);}
-  phone.appendChild(el);rail();
+  phone.appendChild(el);rail();if(cur()==='map')timers.push(setTimeout(confetti,1300));
 }
 function refresh(){var el=scr(),b=el.querySelector('.b,.sb'),st0=b?b.scrollTop:0;el.classList.add('still');el.innerHTML=SC[cur()]().replace(/class="map anim/g,'class="map');b=el.querySelector('.b,.sb');if(b)b.scrollTop=st0;rail();}
 function go(i){S.i=Math.max(0,Math.min(STEPS.length-1,i));S.sel=null;mount();}
